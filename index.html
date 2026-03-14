@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tafels 1–10</title>
+  <style>
+    /* ── Reset & Base ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:      #007AFF;
+      --accent-dark: #0055D3;
+      --bg:          #F2F2F7;
+      --surface:     rgba(255,255,255,0.72);
+      --surface-hover: rgba(255,255,255,0.9);
+      --separator:   rgba(60,60,67,0.12);
+      --label:       #1C1C1E;
+      --label2:      #3A3A3C;
+      --label3:      #636366;
+      --red:         #FF3B30;
+      --green:       #34C759;
+      --radius-xl:   22px;
+      --radius-lg:   16px;
+      --radius-md:   12px;
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-btn:  0 2px 8px rgba(0,122,255,0.30);
+      --blur:        saturate(180%) blur(20px);
+      --transition:  0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #000000;
+        --surface:   rgba(28,28,30,0.80);
+        --surface-hover: rgba(44,44,46,0.90);
+        --separator: rgba(84,84,88,0.36);
+        --label:     #FFFFFF;
+        --label2:    #EBEBF5;
+        --label3:    #8E8E93;
+        --shadow-card: 0 4px 24px rgba(0,0,0,0.40), 0 1px 4px rgba(0,0,0,0.20);
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                   "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--label);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation Bar ────────────────────────────────────── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--separator);
+      padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 52px;
+    }
+    .nav-title {
+      font-size: 17px; font-weight: 600; letter-spacing: -0.3px;
+      color: var(--label);
+    }
+    .nav-badge {
+      background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 0;
+      padding: 2px 8px; border-radius: 20px;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 48px 20px 24px;
+    }
+    .hero-icon {
+      width: 80px; height: 80px; border-radius: 20px;
+      background: linear-gradient(145deg, #007AFF 0%, #5AC8FA 100%);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 38px; margin-bottom: 16px;
+      box-shadow: 0 8px 32px rgba(0,122,255,0.30);
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 700; letter-spacing: -0.8px;
+      color: var(--label);
+    }
+    .hero p {
+      font-size: 15px; color: var(--label3); margin-top: 6px;
+      letter-spacing: -0.1px;
+    }
+
+    /* ── Controls ──────────────────────────────────────────── */
+    .controls {
+      display: flex; gap: 10px; justify-content: center;
+      flex-wrap: wrap; padding: 0 20px 28px;
+    }
+    .seg-ctrl {
+      display: flex;
+      background: var(--separator);
+      border-radius: 9px; padding: 2px; gap: 2px;
+    }
+    .seg-btn {
+      border: none; background: transparent; cursor: pointer;
+      color: var(--label3); font-size: 13px; font-weight: 500;
+      padding: 5px 14px; border-radius: 7px;
+      transition: var(--transition); white-space: nowrap;
+      font-family: inherit;
+    }
+    .seg-btn.active {
+      background: var(--surface); color: var(--label);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .filter-btn {
+      border: none; cursor: pointer; font-family: inherit;
+      background: var(--surface); color: var(--accent);
+      border: 1.5px solid var(--accent);
+      font-size: 13px; font-weight: 600;
+      padding: 6px 16px; border-radius: 20px;
+      transition: var(--transition);
+    }
+    .filter-btn:hover { background: var(--accent); color: #fff; }
+
+    /* ── Grid ──────────────────────────────────────────────── */
+    .grid-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      padding: 0 16px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .card-header {
+      padding: 18px 20px 14px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--separator);
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .card-header-text h2 {
+      font-size: 17px; font-weight: 700; letter-spacing: -0.3px;
+    }
+    .card-header-text span {
+      font-size: 12px; color: var(--label3); font-weight: 500;
+    }
+    .card-badge {
+      margin-left: auto; background: var(--accent);
+      color: #fff; font-size: 13px; font-weight: 700;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Rows ──────────────────────────────────────────────── */
+    .card-body { padding: 8px 0; }
+
+    .row-item {
+      display: flex; align-items: center;
+      padding: 10px 20px;
+      gap: 10px;
+      transition: background var(--transition);
+      cursor: default;
+    }
+    .row-item:hover { background: var(--surface-hover); }
+    .row-item + .row-item {
+      border-top: 1px solid var(--separator);
+    }
+
+    .row-eq {
+      font-size: 15px; color: var(--label2); flex: 1;
+      letter-spacing: -0.1px;
+    }
+    .row-eq .multiplier { color: var(--label3); }
+    .row-eq .times { color: var(--label3); margin: 0 4px; }
+    .row-eq .number { font-weight: 600; color: var(--accent); }
+
+    .row-result {
+      font-size: 16px; font-weight: 700;
+      color: var(--label); min-width: 36px; text-align: right;
+      letter-spacing: -0.3px;
+    }
+
+    .row-bar-wrap {
+      width: 70px; height: 4px;
+      background: var(--separator); border-radius: 2px; overflow: hidden;
+    }
+    .row-bar {
+      height: 100%; border-radius: 2px;
+      transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ── Card colour palette (per table) ─────────────────── */
+    .c1  { background: linear-gradient(135deg,#FF3B30,#FF6961); }
+    .c2  { background: linear-gradient(135deg,#FF9500,#FFCC02); }
+    .c3  { background: linear-gradient(135deg,#FFCC02,#FFD60A); }
+    .c4  { background: linear-gradient(135deg,#34C759,#30D158); }
+    .c5  { background: linear-gradient(135deg,#00C7BE,#5AC8FA); }
+    .c6  { background: linear-gradient(135deg,#007AFF,#5AC8FA); }
+    .c7  { background: linear-gradient(135deg,#5856D6,#AF52DE); }
+    .c8  { background: linear-gradient(135deg,#AF52DE,#FF2D55); }
+    .c9  { background: linear-gradient(135deg,#FF2D55,#FF375F); }
+    .c10 { background: linear-gradient(135deg,#32ADE6,#007AFF); }
+
+    .bar1  { background: #FF3B30; }
+    .bar2  { background: #FF9500; }
+    .bar3  { background: #FFCC02; }
+    .bar4  { background: #34C759; }
+    .bar5  { background: #00C7BE; }
+    .bar6  { background: #007AFF; }
+    .bar7  { background: #5856D6; }
+    .bar8  { background: #AF52DE; }
+    .bar9  { background: #FF2D55; }
+    .bar10 { background: #32ADE6; }
+
+    /* ── Search ────────────────────────────────────────────── */
+    .search-wrap {
+      padding: 0 16px 16px;
+      max-width: 480px; margin: 0 auto;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: none; outline: none;
+      border-radius: var(--radius-md);
+      padding: 10px 16px 10px 38px;
+      font-size: 15px; color: var(--label);
+      font-family: inherit;
+      box-shadow: var(--shadow-card);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 12px center;
+      transition: box-shadow var(--transition);
+    }
+    .search-input::placeholder { color: var(--label3); }
+    .search-input:focus {
+      box-shadow: 0 0 0 3px rgba(0,122,255,0.30), var(--shadow-card);
+    }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 20px;
+      font-size: 12px; color: var(--label3);
+      border-top: 1px solid var(--separator);
+    }
+
+    /* ── Animations ────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card { animation: fadeUp 0.4s ease both; }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .grid-wrap { grid-template-columns: 1fr; }
+      .row-bar-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar">
+    <span style="font-size:20px;">✖️</span>
+    <span class="nav-title">Rekentafels</span>
+    <span class="nav-badge">1–10</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-icon">✕</div>
+    <h1>Tafels van Vermenigvuldiging</h1>
+    <p>Alle tafels van 1 tot en met 10 · Klik op een rij om te oefenen</p>
+  </section>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <input class="search-input" type="search" placeholder="Zoek een som… bijv. 7 × 8"
+           id="searchInput" oninput="filterRows(this.value)" />
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="seg-ctrl">
+      <button class="seg-btn active" onclick="setView('all',this)">Alle tafels</button>
+      <button class="seg-btn" onclick="setView('even',this)">Even</button>
+      <button class="seg-btn" onclick="setView('odd',this)">Oneven</button>
+    </div>
+    <button class="filter-btn" onclick="highlightPerfects()">Vierkanten ◆</button>
+  </div>
+
+  <!-- Cards Grid -->
+  <main class="grid-wrap" id="gridWrap"></main>
+
+  <footer>
+    Gemaakt met ♥ · Apple Design Language · © 2026
+  </footer>
+
+  <script>
+    const EMOJIS = ['🍎','✌️','🌿','🍀','🖐','🌊','🎸','🎱','🔮','🔟'];
+    const MAX    = 10 * 10; // = 100
+
+    function buildCards(filter = 'all') {
+      const wrap = document.getElementById('gridWrap');
+      wrap.innerHTML = '';
+
+      const tables = Array.from({length:10},(_,i)=>i+1)
+        .filter(n => filter==='all' || (filter==='even'&&n%2===0) || (filter==='odd'&&n%2!==0));
+
+      tables.forEach((n, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.animationDelay = `${idx * 0.05}s`;
+        card.dataset.table = n;
+
+        const header = `
+          <div class="card-header">
+            <div class="card-icon c${n}">${EMOJIS[n-1]}</div>
+            <div class="card-header-text">
+              <h2>Tafel van ${n}</h2>
+              <span>${n} × 1 … ${n} × 10</span>
+            </div>
+            <div class="card-badge">${n}</div>
+          </div>`;
+
+        let rows = '<div class="card-body">';
+        for (let m = 1; m <= 10; m++) {
+          const result = n * m;
+          const pct    = Math.round((result / MAX) * 100);
+          const isPerfect = n === m;
+          rows += `
+            <div class="row-item${isPerfect?' perfect':''}" data-eq="${n}×${m}=${result}" data-result="${result}">
+              <span class="row-eq">
+                <span class="number">${n}</span>
+                <span class="times">×</span>
+                <span class="multiplier">${m}</span>
+                <span class="times">=</span>
+              </span>
+              <div class="row-bar-wrap">
+                <div class="row-bar bar${n}" style="width:${pct}%"></div>
+              </div>
+              <span class="row-result">${result}</span>
+            </div>`;
+        }
+        rows += '</div>';
+
+        card.innerHTML = header + rows;
+        wrap.appendChild(card);
+      });
+    }
+
+    let currentView = 'all';
+    function setView(view, btn) {
+      currentView = view;
+      document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      buildCards(view);
+    }
+
+    function filterRows(query) {
+      const q = query.replace(/\s/g,'').toLowerCase();
+      document.querySelectorAll('.row-item').forEach(row => {
+        const eq = row.dataset.eq.replace(/[×=]/g,'x').toLowerCase();
+        const res = row.dataset.result;
+        row.style.display = (!q || eq.includes(q) || res.includes(q)) ? '' : 'none';
+      });
+    }
+
+    let perfOn = false;
+    function highlightPerfects() {
+      perfOn = !perfOn;
+      document.querySelectorAll('.row-item.perfect').forEach(r => {
+        r.style.background = perfOn ? 'rgba(255,204,2,0.18)' : '';
+        r.style.fontWeight  = perfOn ? '700' : '';
+      });
+    }
+
+    // Build on load
+    buildCards('all');
+  </script>
+</body>
+</html>
